@@ -1,20 +1,16 @@
 export default function createFID({
-    // 単位kHz 整数か小数 観測とスピンの差
-    freq= 1,
-    // 減衰具合
-    decay= 500,
-    // どの時間まで計算するのか (ms)
-    tMax= 10,
-    //時間の刻み幅(ms)
-    dt= 0.01,
+    freq = 2, // スピン周波数との差
+    decay = 300,// スピンの減衰
+    tMax = 10.23,// どの時間まで計算するのか（ms）
+    dt = 0.01,// 時間の刻み幅（ms）
     config= {
         axis: {
-            lineWidth: 1,
-            color: "#000000"
+            lineWidth: 1, //グラフの軸線の太さ
+            color: "#000000" //グラフの軸線の色
         },
         data: {
-            lineWidth:  2,
-            color: "#ff0000"
+            lineWidth:  2, //グラフの結果線の太さ
+            color: "#FF0000" //グラフの結果線の色
         }
     }
 } = {}
@@ -37,9 +33,15 @@ export default function createFID({
 
     ctx.lineWidth = config.axis.lineWidth
     ctx.strokeStyle = config.axis.color
+    
     ctx.beginPath()
     ctx.moveTo(0,height/2)
     ctx.lineTo(width,height/2)
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.moveTo(config.axis.lineWidth/2,0)
+    ctx.lineTo(config.axis.lineWidth/2,height)
     ctx.stroke()
 
     const data = [];
@@ -68,5 +70,5 @@ export default function createFID({
         ctx.stroke()
     }
     target.append(canvas)
+    return data;
 }
-//export default createFID
