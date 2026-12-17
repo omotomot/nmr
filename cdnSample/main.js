@@ -3,7 +3,7 @@ import NMR from "NMR"
 const fid = NMR.createFID({
     freq: 2,     // スピン周波数との差
     decay: 300,  // スピンの減衰
-    tMax: 10.23, // どの時間まで計算するのか（ms）
+    tMax: 10.24, // どの時間まで計算するのか（ms）
     dt: 0.01,    // 時間の刻み幅（ms）
     config: {
         axis: {
@@ -31,5 +31,3 @@ NMR.drawFFT(fftData,{
         }
     }
 })
-
-

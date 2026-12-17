@@ -1,7 +1,7 @@
 export default function createFID({
-    freq = 2, // スピン周波数との差
+    freq = 2, // スピン周波数との差(単位kHz)
     decay = 300,// スピンの減衰
-    tMax = 10.23,// どの時間まで計算するのか（ms）
+    tMax = 10.24,// どの時間まで計算するのか（ms）
     dt = 0.01,// 時間の刻み幅（ms）
     config= {
         axis: {
@@ -45,7 +45,7 @@ export default function createFID({
     ctx.stroke()
 
     const data = [];
-    for(let i=0; i <= tMax/dt; i++){
+    for(let i=0; i < tMax/dt; i++){
         const t = dt * i
         data.push({
             t: t,
@@ -72,3 +72,5 @@ export default function createFID({
     target.append(canvas)
     return data;
 }
+
+

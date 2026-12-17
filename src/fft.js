@@ -1,7 +1,7 @@
 
 export default function FFT(data, { dt } = {}) {
     const N = data.length;
-
+    
     // データ数が2の累乗か確認
     if (N < 2 || (N & (N - 1)) !== 0) {
         throw new Error("データ数は2の累乗にしてください");

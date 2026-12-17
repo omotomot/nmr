@@ -1,9 +1,9 @@
 import NMR from "../src/index.js"
 
 const fid = NMR.createFID({
-    freq: 2,     // スピン周波数との差
+    freq: 2,     // スピン周波数との差(kHz)
     decay: 300,  // スピンの減衰
-    tMax: 10.23, // どの時間まで計算するのか（ms）
+    tMax: 10.24, // どの時間まで計算するのか（ms）
     dt: 0.01,    // 時間の刻み幅（ms）
     config: {
         axis: {
@@ -12,7 +12,7 @@ const fid = NMR.createFID({
         },
         data: {
             lineWidth:  2, //グラフの結果線の太さ
-            color: "#FF0000" //グラフの結果線の色
+            color: "#ff0000" //グラフの結果線の色
         }
     }
 });
