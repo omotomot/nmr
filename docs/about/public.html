@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公開の仕方 | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-base="../" data-page="public">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link"
+      href="https://github.com/omotomot/nmr"
+      target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>    
+        <h1>作成者に向けて</h1>
+        <p>
+          このページは、今後ライブラリを追加していく人に向けて、作成する方法や公開の方法を解説しているページです。
+          <br/>
+          このライブラリは、JavaScriptを使用して記述しています。コードの記述のエディタはVSCodeを使い、公開にはGithubを使用しています。
+          <br/>
+          また、掲載情報は、2026年12月6日現在の情報です。
+        </p>
+
+        <h2>ライブラリを作成するには</h2>
+          <p>
+            VScodeでフォルダを作り、その中にJavaScriptファイルを作成しましょう。
+            そこにサンプルコードをコピーし、｛⋯⋯｝の中にプログラムを書いていきます。
+            <br/>
+            後はドキュメントと共に公開するだけです。
+            ただ、<b>ライブラリにするときにおすすめなのは、<a href="./src.html">ライブラリの出力</a>のようにしてまとめて出力してしまうことです。</b>利点などもそちらに記述されています。
+          </p>
+
+          
+          <div class="code">
+            <h3>以下はサンプルコードです</h3>
+            
+            <p>
+              ライブラリのサンプル
+              <br/>
+              「⋯⋯」の中にプログラムを書く
+            </p>
+            <pre><code>
+export default function 関数名(引数)｛
+  ⋯⋯
+｝
+            </code></pre>
+          <div>
+
+          <div class="code">
+            <p>
+              まとめ出力のサンプル
+              <pre><code>
+import 関数名 from "ファイルパス"
+
+const 変数名 = {
+    関数名,
+    関数名2
+}
+
+export default 変数名;
+              </code></pre>
+            </div>
+          <p></p>
+
+        <h2>GitHubで公開する</h2>
+          <p>以下の手順を踏むことで、GitHubにコードを載せ世界中に公開することができます。</p>
+          <ol>
+            <li>VScodeにGitHubアカウントでログインする。</li>
+            <li>作成しているファイルを開いた状態で、ソース管理から「Githubで公開する」を選択する。</li>
+            <li>privateかpublicの内、publicを選択すると、世界中に公開される。</li>
+            <li>
+              以後コードなどを更新したら、ソース管理から同期させる。
+              ステージで更新するものを選択し、コミットすることで自身のPC内で更新する。
+              プッシュすることでGitHubのページのものと同期する。
+              <br/>そのたびにメッセージは必要。
+            </li>
+          </ol>
+          <p>これにより、そのGitHubページにアクセスすることでコードが取得できるようになります。</p>
+          
+        <h2>ドキュメントで紹介する</h2>
+          <p>
+            GitHubでは、「https://ユーザー名.github.io/リポジトリ名/」のURLで、リポジトリ内にある「docs」フォルダ内をWebページのように表示することができます。
+            <br/>
+            このページもそれを活用しています。
+          </p>
+          <ol>
+            <li>ライブラリのフォルダの中にdocsフォルダを作成し、その中にhtmlファイルを作成する。</li>
+            <li>更新時と同じようにコミットし、プッシュする。</li>
+            <li>GitHubページのSettingsからPagesを選択する。</li>
+            <li>「Branch」からSelect branchをmainに変更し、Select folderを/docsにする。</li>
+            <li>CodeからAboutの横にある歯車マークを押してWebSiteの下のチェックボックスに✓を入れSaveする。</li>
+          </ol>
+          <p>「https://ユーザー名.github.io/リポジトリ名」のURLにアクセスすると、「docs」内のhtmlファイルがWebページとして閲覧できるようになります。</p>  
+
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

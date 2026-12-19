@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ライブラリの出力 | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-base="../" data-page="src">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link"
+      href="https://github.com/omotomot/nmr"
+      target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <h1>ライブラリの出力</h1>
+
+        <p>このライブラリは個別で作成したものを「src」というフォルダにまとめています。またその中で、個別に作成したものを「index.js」でまとめて出力しています。</p>
+        <pre><code>
+src
+ -drawFFT.js        
+ -fft.js
+ -fid.js
+ -index.js
+        </code></pre>
+
+        <h2>まとめて出力</h2>
+        <p>
+          まとめて出力することで、このライブラリを使う人はJavaScriptで「index.js」さえインポートすれば使うことができます。
+          以下は「index.js」のコードです。
+        </p>
+        <pre><code>
+import createFID from "./fid.js"
+import drawFFT from "./drawFFT.js"
+import fft from "./fft.js"
+
+
+const NMR = {
+    createFID,
+    drawFFT,
+    fft
+}
+
+export default NMR;
+        </code></pre>
+        
+
+        
+
+      </article>
+    </main>
+  </div>
+</body>
+</html>

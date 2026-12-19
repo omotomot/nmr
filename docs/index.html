@@ -1,11 +1,64 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web NMR Basic Documentation</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
 </head>
-<body>
-    トップページ
+<body data-base="./" data-page="overview">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="./index.html">Web NMR Basic</a>
+    <a class="github-link"
+      href="https://github.com/omotomot/nmr"
+      target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <h1>NMRの理解に向けて</h1>
+
+        <p>
+          このサイトでは、NMRの理解に役立つWebサイトの作成に必要なライブラリについて解説しています。
+          <br/>
+          具体的にはライブラリの作成や公開の仕方と、作成したライブラリについて紹介します。
+        </p>
+
+        <h2>NMRのWebページに必要なライブラリ</h2>
+        <ul>
+          <li>測定結果の計算(複数種類)</li>
+          <li>出力結果グラフの作成</li>
+          <li>ブロッホ球の作成</li>
+        </ul>
+        <h2>ライブラリについて</h2>
+        <p>
+          作ったものをまとめてライブラリとして公開することで、他の人に使ってもらうことができます。
+          <br/>
+          詳細ついては <a href = "about/public.html">作成や公開の仕方</a>
+          や、<a href = "about/usage.html">公開されたライブラリの使い方</a>
+          で確認できます。
+        </p>
+
+        <h2>現在公開可能なライブラリ</h2>
+        <p>
+          現在作成し、公開したライブラリをAPIリファレンスで紹介しています。
+        </p>
+        
+      </article>
+    </main>
+  </div>
 </body>
 </html>

@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前提知識 | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-base="../" data-page="premise">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link"
+      href="https://github.com/omotomot/nmr"
+      target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <h1>簡単に解説</h1>
+        <p>
+            作成するにあたり、必要なNMRの知識などをめちゃくちゃ簡単に解説します。
+        </p>
+
+        <h2>NMR</h2>
+        <p>
+            NMR装置が調べているのは、試薬の原子の原子核についてです。
+            詳しく言えば、原子核の持つスピンという磁石のような性質の向きを検出しています。
+            <br/>
+            原子は無数にあるためそれを足し合わせて、信号として出力しています。
+        </p>
+
+        <h3>ブロッホ球について</h3>
+        <p>
+          原子核の持つ磁石のような性質は、スピンという名前の通り回転しているもので、横倒しになるとそのxy平面上で時計の針のように回転します。
+          <br/>
+          NMR装置内のスピンの向きをわかりやすく現したものとしてブロッホ球というものがあります。
+          ブロッホ球とは3D空間で上下がZ軸、半径が1の球を考えたものです。スピンの向きを球の中心から球表面に向かって矢印のようにして表現します。
+          NMR装置では、この球におけるx座標に相当するものを検出しています。
+        </p>
+
+        <h3>FIDについて</h3>
+        <p>
+          実際の測定では、まず強力な磁場によって無数にある原子核の向きをZ軸方向に揃えます。
+          そしてそれらを90°回転させてxy平面上に横倒しにします。そうすると時計の針のように回転しながら、元の強力な磁場の向きに戻ろうとします。
+          <br/>
+          ですが、それよりも遥かに早く原子の相互作用などによって、xy平面上でそれぞれのスピンの向きがバラバラになります。
+          検出できる信号の大きさは全てのスピンの足し合わせなので、振幅はどんどん小さくなっていきます。
+        </p>
+        <img 
+          src="../image/fid1.png" 
+          alt="FIDの出力が表示されます"
+          width="40%"
+        >
+        <p>
+          <a href="../reference/fid.html">FIDの信号を出力するライブラリの説明</a>
+          から、出力の詳細や入力するパラメータとグラフの変化を確認できます。
+        </p>
+
+        <h3>FFTについて</h3>
+        <p>
+          時間によって変化する波から、どんな周波数の波がどの程度混ざっているかをわかるようにする操作があります。
+          それをフーリエ変換といい、変換速度が早いものを高速フーリエ変換（FFT）といいます。
+          <br/>
+          以下に例として周波数が低いものと、周波数が高いもののFFTの結果を並べました。
+        <p>
+        <div class="parent">
+          <div><img class="child" src="../image/fid1.png" alt="FIDの出力が表示されます"></div>  
+          <div><img class="child" src="../image/fft1.png" alt="FFTの出力が表示されます"></div>
+        </div>
+
+        <div class="parent">
+          <div><img class="child" src="../image/fid2.png" alt="FIDの出力が表示されます"></div>  
+          <div><img class="child" src="../image/fft2.png" alt="FFTの出力が表示されます"></div>
+        </div>
+        </p>  
+          このように、その波にはどんな周波数成分があるかを見ることができます。
+          <a href="../reference/fft.html">FFTに変換するライブラリの説明</a>
+          から、出力の詳細や入力するパラメータとグラフの変化を確認できます。
+        </p>
+        
+      </article>
+    </main>
+  </div>
+</body>
+</html>

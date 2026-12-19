@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使い方 | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+
+<body data-base="../" data-page="usage">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link" href="https://github.com/omotomot/nmr" target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <h1>利用する</h1>
+        <p>
+          GitHubのリポジトリのページからダウンロードする方法と、
+          jsDelivrによるダウンロード不要の利用法についても紹介します。
+        </p>
+
+        <h2>GitHubからダウンロード</h2>
+        <p>
+          GitHubの<a href="https://github.com/omotomot/nmr">リポジトリのページのCode</a>の中から緑色のcodeボタンを押します。
+          <br />
+          そのメニューの一番下にある「Download ZIP」を選択することでZIPファイルをダウンロードできる。
+          あとは展開することで、使用することが出来ます。
+        </p>
+
+
+        <h2>jsDelivrによる利用</h2>
+        <p>
+          jsDelivrはGitHubなどに公開されているライブラリを、HTMLのscriptなどで読み込むことが出来るサービスです。
+          上記のような<b>ダウンロードすら不要</b>で、ライブラリを使用することができます。
+        </p>
+
+        <h3>jsDelivrの使用方法</h3>
+        <p>
+          jsDelivrを使用しているcdnSample内のコードを用いて使用例を解説します。
+        </p>
+
+        <pre><code>
+＜script type="importmap"＞
+  {
+    "imports":{
+      "NMR": "https://cdn.jsdelivr.net/gh/omotomot/nmr@f8ff1ca/src/index.js"
+    }
+  }
+＜/script＞
+        </code></pre>
+
+        <div class="note">
+          <strong>HTML</strong>
+          <p>記述場所に規定は無いので、index.html内のbodyの直前にしました。</p>
+          <ul>
+            <li>omotomot：ユーザー名</li>
+            <li>nmr：リポジトリ名</li>
+            <li>
+              f8ff1ca：コミットハッシュ
+              <br />リポジトリの更新時間の横にある7桁の英数字
+              <br/>※プッシュするたびに値は変わります。
+            </li>
+            <li>src以下：ファイルパス</li>
+          </ul>
+        </div>
+
+        <p>
+          このようにして読み込んだライブラリをJavaScriptファイルで以下のようにして使用します。
+          <br/>
+          <b>たったのニ行のコード</b>で、FIDの出力グラフが得られます。
+          この方法については<a href="../about/src.html">ライブラリの出力</a>で解説しています。
+        </p>
+        <pre><code>
+import NMR from "NMR"
+NMR.createFID()
+        </code></pre>
+      </article>
+    </main>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FFTグラフ | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+
+<body data-base="../" data-page="fft">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle" aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link" href="https://github.com/omotomot/nmr" target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        <h1>高速フーリエ変換</h1>
+
+        <p>
+          これは、<a href="../introduction/premise.html">前提知識</a>にあるようにFIDの出力を、フーリエ変換したものを出力するライブラリです。
+          またこれは、FIDの出力を入力にして変換するライブラリ（FFT）と、その結果をグラフにして描画するライブラリ（drawFFT）に分かれています。
+        </p>
+
+        <h2>FFTに入力するパラメータ</h2>
+        <ul>
+          <li>
+            data : フーリエ変換したいデータ。
+            <br />
+            時間とその時間の信号値の2つの要素を持つ配列。fid関数の出力をそのまま入力にすれば使えます。
+          </li>
+          <li>
+            dt : 時間の刻み幅(単位ms)
+            <br />
+            何も指定しなければ、data配列の要素を元に自動で計算します。
+          </li>
+        </ul>
+
+        <h2>drawFFTに入力するパラメータ</h2>
+        <p>configのパラメータを空欄にした場合、デフォルトで設定されている値で実行されるようになっています。</p>
+        <ul>
+          <li>data : 描画したいフーリエ変換のデータ</li>
+          <li>config : グラフの描画設定</li>
+          <ul>
+            <li>axis : グラフの軸の設定</li>
+            <li>data : 出力線の設定</li>
+            <li>lineWidth : グラフの線の太さ</li>
+            <li>color : グラフの線の色</li>
+          </ul>
+        </ul>
+
+
+
+        <div class="code">
+          <h2>コードの例</h2>
+          <p><b>サンプルコード</b></p>
+          <pre><code>
+data, {
+  config = {
+    axis: {
+      lineWidth: 1,
+      color: "#000000"
+    },
+    data: {
+      lineWidth: 2,
+      color: "#0000ff"
+    }
+  }
+}
+          </code></pre>
+
+          <div class="parent">
+            <div><img class="child" src="../image/fid1.png" alt="FIDの出力が表示されます"></div>  
+            <div><img class="child" src="../image/fft1.png" alt="FFTの出力が表示されます"></div>
+          </div>
+        </div>
+
+        <div class="code">
+          <p>
+            <b>別パターンのコード</b>
+            <br/>グラフの色と、太さを変更しました。
+          </p>
+          <pre><code>
+data, {
+  config = {
+    axis: {
+      lineWidth: 1,
+      color: "#000000"
+    },
+    data: {
+      <u>lineWidth: 2,</u>
+      <u>color: "#00ffff"</u>
+    }
+  }
+}
+          </code></pre>
+
+          <div class="parent">
+            <div><img class="child" src="../image/fid3.png" alt="FIDの出力が表示されます"></div>  
+            <div><img class="child" src="../image/fft3.png" alt="FFTの出力が表示されます"></div>
+          </div>
+
+        </div>
+
+
+
+
+        <div class="code">
+          <p>
+            <b>別パターンのコード その2</b>
+            <br/>
+            設定は上の例と同じです。
+          </p>
+          <pre><code>
+data, {
+  config = {
+    axis: {
+      lineWidth: 1,
+      color: "#000000"
+    },
+    data: {
+      lineWidth: 2,
+      color: "#00ffff"
+    }
+  }
+}
+          </code></pre>
+
+          <div class="parent">
+            <div><img class="child" src="../image/fid4.png" alt="FIDの出力が表示されます"></div>  
+            <div><img class="child" src="../image/fft4.png" alt="FFTの出力が表示されます"></div>
+          </div>
+
+        </div>
+
+      </article>
+    </main>
+  </div>
+</body>
+
+</html>
