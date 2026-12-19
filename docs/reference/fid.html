@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIDグラフ | Web NMR Basic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body data-base="../" data-page="fid">
+  <header class="header">
+    <button id="menu-toggle" class="menu-toggle"
+      aria-label="メニューを開く">☰</button>
+    <a class="site-name" href="../index.html">Web NMR Basic</a>
+    <a class="github-link"
+      href="https://github.com/omotomot/nmr"
+      target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="navigation"></nav>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main class="main">
+      <article class="article">
+        <div class="breadcrumb" id="breadcrumb"></div>
+        
+        <h1>FIDグラフ</h1>
+        <p>
+          これは、<a href="../introduction/premise.html">前提知識</a>にあるようにNMR装置で検出される信号の1つを出力するライブラリです。
+          使用にあたって指定するパラメータと、変更したときの出力の違いについて説明しています。
+        </p>
+        <p>  
+          パラメータの中で疑問を持ちそうなfreqについて解説します。
+          原子核のスピンは数十MHzと、とても速く回転しています。なので、NMR装置ではその周波数の速度に合わせて測定しています。
+          ただ全く同じ速度だと変化がないので、幾分かずらして測定しています。それを指定するのがfreqというわけです。
+          出力にあたっては、「この値を大きくすると周波数上がるんだな」と思っていただければ。
+        </p>
+
+        <h2>指定するパラメータ</h2>
+        <p>パラメータを空欄にした場合、デフォルトで設定されている値で実行されるようになっています。</p>
+        <ul>
+          <li>
+            freq : 観測対象との周波数差(単位 kHz)
+          </li>
+          <li>decay : 信号の減衰度合</li>
+          <li>
+            tMax : どの時間まで計算するのか(単位 ms)
+            <br/>高速フーリエ変換の都合で、データの個数が2の累乗になるように設定してください。
+          </li>
+          <li>
+            dt : 時間の刻み幅(単位 ms)
+            <br/>
+            この値を小さくするとグラフが細かく滑らかになり、大きくするとグラフがガタガタになります。
+          </li>
+          <li>config : グラフの描画設定</li>
+          <ul>
+            <li>axis : グラフの軸の設定</li>
+            <li>data : 出力線の設定</li>
+            <li>lineWidth : グラフの線の太さ</li>
+            <li>color : グラフの線の色</li>
+          </ul>
+        </ul>
+
+        <div class="code">
+          <h2>コードの例</h2>
+          <p><b>サンプルコード（デフォルトの値）</b></p>
+          <pre><code>
+freq: 2,     
+decay: 300,  
+tMax: 10.24, 
+dt: 0.01,    
+config: {
+  axis: {
+    lineWidth: 1, 
+    color: "#000000" 
+  },
+  data: {
+    lineWidth:  2, 
+    color: "#FF0000" 
+  }
+}
+          </code></pre>
+          <img 
+            src="../image/fid1.png"
+            alt="FIDの出力が表示されます"
+            width="40%"  
+          >
+
+          <p>このグラフのFFT結果は、<a href="../reference/fft.html">FFTリファレンス</a>の1つ目の例から確認できます</p>
+        </div>
+
+
+
+        <div class="code">
+          <p>
+            <b>別パターンのコード</b>
+            <br/>周波数と減衰係数、グラフの色と太さを変更しました
+          </p>
+
+          <pre><code>
+<u>freq: 5,
+decay: 200,</u>  
+tMax: 10.24, 
+dt: 0.01,    
+config: {
+  axis: {
+      lineWidth: 1,
+      color: "#000000" 
+  },
+  data: {
+      <u>lineWidth: 3,</u>
+      <u>color: "#00FF00"</u> 
+  }
+}
+          </code></pre>
+
+          <img 
+            src="../image/fid3.png"
+            alt="出力線が緑色で太く、減衰が小さくなっている。"
+            width="40%"  
+          >
+          <p>
+            このグラフのFFT結果は、<a href="../reference/fft.html">FFTリファレンス</a>の2つ目の例から確認できます
+          </p>
+        <div>
+
+        <div class="code">
+          <p>
+            <b>別パターンのコード その2</b>
+            <br/>
+            上の例から、時間の刻み幅を「0.01→0.32」に変更しました
+          </p>
+          
+          <pre><code>
+freq: 5,     
+decay: 200,  
+tMax: 10.24, 
+<u>dt: 0.32,</u>
+config: {
+  axis: {
+      lineWidth: 1, 
+      color: "#000000" 
+  },
+  data: {
+      lineWidth: 3, 
+      color: "#00FF00" 
+  }
+}
+          </code></pre>
+
+          <img 
+            src="../image/fid4.png"
+            alt="出力線が緑色で太く、減衰が小さくなっている。"
+            width="40%"  
+          >
+          <p>このグラフのFFT結果は、<a href="../reference/fft.html">FFTリファレンス</a>の3つ目の例から確認できます</p>
+        <div>
+
+      </article>
+    </main>
+  </div>
+</body>
+</html>
